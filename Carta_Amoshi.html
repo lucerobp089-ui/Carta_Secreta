@@ -1,0 +1,144 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0ee9d;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f2ed5b;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #ecf451;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #f0ee9d;
+      border: 3px solid #f8ec65;
+      padding: 20px;
+      border-radius: 20px;
+      width: 95%;
+      max-width: 700px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.7;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 14 Febrero 2026 </h3>
+    <h4>💌 Mi corazón de mellow </h4>
+    <p>
+      Hoy no solo celebramos San Valentín, celebramos también nuestros 100 días de amor… 
+      100 días desde que mi vida tiene un brillo diferente, desde que mi sonrisa tiene tu nombre 
+      y mis pensamientos siempre regresan a ti.
+      Me haces sentir amada, cuidada y acompañada de una forma que nunca antes había sentido.
+    </p>
+    <p>
+      En tan poco tiempo te has vuelto mi lugar seguro, mi paz, mi alegría inesperada y mi mejor coincidencia. 
+      Gracias por cada mensaje bonito, cada abrazo sincero, cada mirada que me hace sentir especial. 
+      Gracias por elegirme y por hacerme sentir amada de una manera tan real y tan dulce.
+    </p>
+    <p>
+      Estos 100 días no son solo un número, son 100 oportunidades que hemos tenido para conocernos, 
+      apoyarnos, reír juntos y construir algo que quiero que dure muchísimo más. 
+      Si en tan poco tiempo hemos creado algo tan bonito, no imagino todo lo que aún nos espera.
+    </p>
+    <p>
+      En este San Valentín quiero recordarte que te amo, que me haces feliz y que mi corazón se siente 
+      tranquilo cuando está contigo. Eres mi compañero, mi ilusión diaria y la persona que quiero seguir celebrando no solo 100 días… 
+      sino muchos meses y años más.
+    </p>
+    <p>
+      Gracias por existir, por ser tú, por ser mío y por dejarme ser tuya.
+    </p>
+    <p>
+      Te amo profundamente con todo mi ser. ♡
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '0611';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
